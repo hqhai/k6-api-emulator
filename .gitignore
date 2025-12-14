@@ -1,0 +1,7 @@
+node_modules/
+summary_*.json
+script_*.js
+test_script.js
+debug_k6_output.js
+debug.js
+.DS_Store

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K6 Programmable Emulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="aurora-bg"></div>
+    <div class="container full-height">
+        <header>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <h1>PRO EMULATOR</h1>
+                <button onclick="window.location.reload()" class="sm-btn"
+                    style="border-color: #ef4444; color: #ef4444;">&#x21bb; Reset</button>
+            </div>
+            <p>Write standard k6 JavaScript to simulate complex traffic patterns.</p>
+        </header>
+
+        <main class="main-layout">
+            <section class="editor-section glass-card">
+                <div class="editor-header">
+                    <h2>Script Editor</h2>
+                    <div class="template-controls">
+                        <button type="button" class="sm-btn accent-btn" onclick="openImportModal()">+ Import
+                            cURL</button>
+                        <span class="divider">|</span>
+                        <button type="button" class="sm-btn" onclick="loadTemplate('basic')">Basic GET</button>
+                        <button type="button" class="sm-btn" onclick="loadTemplate('load')">Load Test (Stages)</button>
+                        <button type="button" class="sm-btn" onclick="loadTemplate('parallel')">Parallel
+                            (Batch)</button>
+                    </div>
+                </div>
+                <!-- Simple textarea acting as code editor -->
+                <textarea id="codeEditor" spellcheck="false"
+                    placeholder="// Write your k6 script here or Import cURL..."></textarea>
+
+                <div class="action-bar">
+                    <button type="button" id="runBtn" class="primary-btn">
+                        <span class="btn-text">Run Script</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+
+
+            <section class="results-section">
+                <!-- Metrics Grid -->
+                <div class="glass-card stat-card">
+                    <h3>Requests</h3>
+                    <div class="stat-value" id="totalRequests">-</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Avg Latency</h3>
+                    <div class="stat-value" id="avgResponseTime">-</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>Failures</h3>
+                    <div class="stat-value" id="failureRate">-</div>
+                </div>
+
+                <!-- Console Output -->
+                <div class="glass-card full-width console-output">
+                    <h3>Execution Log (stdout)</h3>
+                    <pre id="consoleOutput">Waiting for execution...</pre>
+                </div>
+
+                <!-- Response Body -->
+                <div class="glass-card full-width console-output">
+                    <h3>First Response Body (Preview)</h3>
+                    <pre id="responseBody" style="color: #4ade80;">No response data captured yet.</pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Import Modal (New Design) -->
+    <div id="importModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeImportModal()">&times;</span>
+            <h2
+                style="margin-top: 0; font-size: 1.8rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Import cURL</h2>
+            <p style="color: #94a3b8; margin-bottom: 1.5rem;">Paste the full cURL command to generate a simulation
+                script.</p>
+
+            <div class="form-group">
+                <textarea id="curlInput" rows="10" class="modal-textarea"
+                    placeholder="curl -X POST https://api.example.com..."></textarea>
+            </div>
+
+            <div class="form-row" style="margin-top: 1.5rem; gap: 2rem; display: flex;">
+                <div class="form-group" style="flex:1">
+                    <label style="color: #e2e8f0; font-weight: 500;">Virtual Users (VUs)</label>
+                    <input type="number" id="importVus" value="1" min="1" class="modal-input">
+                </div>
+                <div class="form-group" style="flex:1">
+                    <label style="color: #e2e8f0; font-weight: 500;">Duration / Iterations</label>
+                    <input type="text" id="importDuration" value="1" placeholder="e.g. 1 or 30s" class="modal-input">
+                </div>
+            </div>
+
+            <button type="button" class="primary-btn" onclick="convertAndLoadCurl()" style="margin-top: 2rem;">Generate
+                Script &rarr;</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>
